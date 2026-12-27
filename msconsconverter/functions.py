@@ -1,7 +1,27 @@
+import json
 import os
+from typing import List, Optional, Union
 
 from msconsconverter.logger import CustomLogger
 from msconsconverter.msconsconverter import MSCONSConverter
+
+
+def convert_csv_to_json(
+    parsed_data: Union[List[dict], dict], indent: Optional[int] = 4, ensure_ascii: bool = False
+) -> str:
+    """Serialize a parsed CSV row or list of rows to JSON without inferring field types.
+
+    Set indent to None for compact output or ensure_ascii to True to escape
+    non-ASCII characters. Non-finite numbers raise ValueError as JSON cannot
+    represent them.
+    """
+    return json.dumps(
+        parsed_data,
+        indent=indent,
+        ensure_ascii=ensure_ascii,
+        separators=(",", ":") if indent is None else None,
+        allow_nan=False,
+    )
 
 
 def convert_single(filename: str, target_dir: str, logger: CustomLogger) -> None:
