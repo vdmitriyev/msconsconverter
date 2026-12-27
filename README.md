@@ -39,6 +39,28 @@ python -m msconsconverter convert --debug --input-file tests/data/MSCONS_TL_SAMP
 
 ![](https://raw.githubusercontent.com/vdmitriyev/msconsconverter/master/docs/cli-image.png)
 
+## Convert parsed CSV rows to JSON in Python
+
+Pass a dictionary or a list of dictionaries to `convert_csv_to_json`. Values
+from `csv.DictReader` stay strings, so leading zeros are preserved.
+
+```python
+import csv
+from pathlib import Path
+
+from msconsconverter.constants import CSV_DELIMITER
+from msconsconverter.functions import convert_csv_to_json
+
+with open("readings.csv", newline="", encoding="utf-8") as source:
+    rows = list(csv.DictReader(source, delimiter=CSV_DELIMITER))
+
+Path("readings.json").write_text(convert_csv_to_json(rows), encoding="utf-8")
+```
+
+The default output uses four spaces per level and keeps Unicode characters
+readable. Use `indent=None` for compact JSON or `ensure_ascii=True` to escape
+non-ASCII characters.
+
 ## Development: HowTo
 
 #### Dependencies: Overview
